@@ -4,7 +4,6 @@ label: blog-post
 title: Building an app solo with no one across the table
 
 date: December 2026
-link: /blog/2026/11/01/building-solo-with-no-one-across-the-table/
 image: /img/posts/01-12-2026/building-solo-with-no-one-across-the-table.jpeg
 excerpt_separator: <!--more-->
 published: true
