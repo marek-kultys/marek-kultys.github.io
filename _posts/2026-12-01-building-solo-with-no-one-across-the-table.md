@@ -3,11 +3,11 @@ layout: blog-post
 label: blog-post
 title: Building an app solo with no one across the table
 
-date: November 2026
+date: December 2026
 link: /blog/2026/11/01/building-solo-with-no-one-across-the-table/
-image: /img/posts/21-08-2026/building-my-own-product-concept-4.jpg
+image: /img/posts/01-12-2026/building-solo-with-no-one-across-the-table.jpeg
 excerpt_separator: <!--more-->
-published: false
+published: true
 ---
 
 I’m a designer building an app solo. I don’t know how to code Swift, so my collaborator is an AI.
