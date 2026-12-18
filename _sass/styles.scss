@@ -27,6 +27,18 @@ $miami: linear-gradient(to left, rgba(195,240,246,1), rgba(255,223,199,1));
 // img/favicon/site.webmanifest, which cannot read a Sass variable. Change all three.
 $canvas: rgba(225, 232, 223, 1);
 
+// The same colour at zero alpha, and the distance the page takes to reach it.
+//
+// $canvas-clear is NOT `transparent`. `transparent` is rgba(0,0,0,0) -- black with
+// no alpha -- and a gradient running to it can pass through grey on the way. Naming
+// the colour keeps the fade on one hue the whole distance.
+//
+// $edge-fade is in px, deliberately, while the rest of the site is in em: it is the
+// depth of a visual effect at the edge of the viewport, not a measure of text, and
+// it should not grow when the type does.
+$canvas-clear: rgba(225, 232, 223, 0);
+$edge-fade: 80px;
+
 // Declare type size
 $font-unit: 1.2em;
 $nano-type: 0.66*$font-unit;
@@ -89,10 +101,28 @@ html {
 
 body {
    margin: 0px;
-   // Colour first, image over it. The colour is invisible wherever the gradient
-   // paints and shows only in the overscroll area -- see $canvas above.
+
+   // Three layers. The FIRST listed is painted on top, so: a fade down from the top
+   // edge, a fade up from the bottom edge, then $miami underneath both.
+   //
+   // $canvas alone fixed the white strip but made a new problem. The strip is flat
+   // while the page below it runs warm on the left and cool on the right, so the
+   // strip is cooler than the page at one edge and warmer at the other -- and the
+   // eye reads those two opposite mismatches as a second gradient running backwards.
+   // The colour was right; the hard line was the fault.
+   //
+   // These two layers remove the line. The page now begins and ends at $canvas and
+   // resolves into the gradient over $edge-fade, so the strip has nothing to butt
+   // against. Do not "simplify" this to a single gradient or drop a layer: the pair
+   // has to match $canvas at both ends, because overscroll happens at both ends.
+   //
+   // They are anchored to the document, not the viewport, so they sit at the top and
+   // bottom of the PAGE where the bounce is, and never wash content mid-scroll.
    background-color: $canvas;
-   background-image: $miami;
+   background-image:
+      linear-gradient(to bottom, $canvas, $canvas-clear $edge-fade),
+      linear-gradient(to top,    $canvas, $canvas-clear $edge-fade),
+      $miami;
 }
 
 main {
