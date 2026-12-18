@@ -5,5 +5,11 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
 <link rel="manifest" href="/img/favicon/site.webmanifest">
 <meta name="msapplication-TileColor" content="#e2e2e2">
-<meta name="theme-color" content="#ffffff">
+{%- comment -%}
+   theme-color tints the area around iOS Safari's address bar and Android Chrome's
+   status bar. It was #ffffff, which is what put a white strip across the top of
+   every page on a phone. No stylesheet can reach it. #E1E8DF is $canvas from
+   _sass/styles.scss; img/favicon/site.webmanifest holds it too.
+{%- endcomment -%}
+<meta name="theme-color" content="#E1E8DF">
 
