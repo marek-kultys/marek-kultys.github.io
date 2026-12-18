@@ -13,6 +13,20 @@ $cyanA700: rgba(0, 160, 200, 1);
 
 $miami: linear-gradient(to left, rgba(195,240,246,1), rgba(255,223,199,1));
 
+// The colour the browser paints where the gradient cannot reach.
+//
+// An overscroll area -- the rubber band past the top or bottom of a page -- is
+// painted from the canvas's background COLOUR, never its background image. $miami
+// is an image with nothing under it, so that colour was transparent and the browser
+// used its own white. That was the white strip at both ends of every page. Sizing
+// the gradient does not help: it already covers the whole canvas.
+//
+// This is the midpoint of $miami, and flat is the best available -- a strip spans
+// the full width while the gradient runs across it, so one colour can only match in
+// the middle. Hex #E1E8DF is repeated in _includes/favicon.html and
+// img/favicon/site.webmanifest, which cannot read a Sass variable. Change all three.
+$canvas: rgba(225, 232, 223, 1);
+
 // Declare type size
 $font-unit: 1.2em;
 $nano-type: 0.66*$font-unit;
@@ -75,6 +89,9 @@ html {
 
 body {
    margin: 0px;
+   // Colour first, image over it. The colour is invisible wherever the gradient
+   // paints and shows only in the overscroll area -- see $canvas above.
+   background-color: $canvas;
    background-image: $miami;
 }
 
